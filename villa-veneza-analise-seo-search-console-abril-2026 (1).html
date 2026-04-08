@@ -1,0 +1,815 @@
+<html lang="pt-BR"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Análise SEO – Search Console Villa Veneza | Abril 2026</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background: #f0f2f5; color: #1a1a2e; }
+  a { color: #7c3aed; }
+
+  /* HEADER */
+  .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: #fff; padding: 48px 40px 40px; }
+  .header-inner { max-width: 1100px; margin: 0 auto; }
+  .header-badge { display: inline-block; background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.25); border-radius: 20px; padding: 4px 14px; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .header h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 8px; }
+  .header-sub { font-size: 1rem; opacity: .75; }
+  .header-meta { display: flex; gap: 24px; margin-top: 20px; flex-wrap: wrap; }
+  .header-meta span { font-size: .85rem; opacity: .7; display: flex; align-items: center; gap: 6px; }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 20px 60px; }
+  .section { margin-bottom: 40px; }
+  .section-title { font-size: 1.3rem; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; }
+  .section-title .icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+
+  /* KPI GRID */
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
+  .kpi-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-left: 4px solid #7c3aed; }
+  .kpi-card.red { border-left-color: #ef4444; }
+  .kpi-card.orange { border-left-color: #f97316; }
+  .kpi-card.green { border-left-color: #22c55e; }
+  .kpi-card.blue { border-left-color: #3b82f6; }
+  .kpi-label { font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .5px; color: #6b7280; margin-bottom: 8px; }
+  .kpi-value { font-size: 2rem; font-weight: 800; line-height: 1; }
+  .kpi-sub { font-size: .75rem; color: #9ca3af; margin-top: 6px; }
+
+  /* ALERT CARDS */
+  .alert-card { border-radius: 14px; padding: 22px 24px; margin-bottom: 16px; border-left: 5px solid; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); }
+  .alert-card.critical { border-color: #ef4444; }
+  .alert-card.high { border-color: #f97316; }
+  .alert-card.medium { border-color: #eab308; }
+  .alert-card.low { border-color: #22c55e; }
+  .alert-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .alert-badge { padding: 3px 10px; border-radius: 20px; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .5px; }
+  .badge-critical { background: #fef2f2; color: #dc2626; }
+  .badge-high { background: #fff7ed; color: #ea580c; }
+  .badge-medium { background: #fefce8; color: #ca8a04; }
+  .badge-low { background: #f0fdf4; color: #16a34a; }
+  .alert-title { font-size: 1rem; font-weight: 700; }
+  .alert-body { font-size: .9rem; color: #4b5563; line-height: 1.7; }
+  .alert-body ul { padding-left: 18px; margin-top: 8px; }
+  .alert-body li { margin-bottom: 4px; }
+
+  /* TABLES */
+  .table-wrap { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); margin-bottom: 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: .875rem; }
+  thead { background: #1a1a2e; color: #fff; }
+  thead th { padding: 12px 16px; text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .5px; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #f9fafb; }
+  tbody td { padding: 11px 16px; color: #374151; border-bottom: 1px solid #f3f4f6; vertical-align: middle; }
+  tbody tr:last-child td { border-bottom: none; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 12px; font-size: .7rem; font-weight: 700; }
+  .pill-red { background: #fef2f2; color: #dc2626; }
+  .pill-orange { background: #fff7ed; color: #ea580c; }
+  .pill-yellow { background: #fefce8; color: #ca8a04; }
+  .pill-green { background: #f0fdf4; color: #16a34a; }
+  .pill-blue { background: #eff6ff; color: #2563eb; }
+
+  /* OPPORTUNITY CARDS */
+  .opp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 700px) { .opp-grid { grid-template-columns: 1fr; } }
+  .opp-card { background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 1px 4px rgba(0,0,0,.08); border-top: 3px solid #7c3aed; }
+  .opp-card h4 { font-size: .95rem; font-weight: 700; margin-bottom: 8px; color: #1a1a2e; display: flex; align-items: center; gap: 8px; }
+  .opp-card p { font-size: .85rem; color: #6b7280; line-height: 1.6; }
+
+  /* ACTION PLAN */
+  .phase-header { background: linear-gradient(135deg, #1a1a2e, #0f3460); color: #fff; border-radius: 12px 12px 0 0; padding: 14px 20px; display: flex; align-items: center; gap: 12px; }
+  .phase-badge { background: rgba(255,255,255,.2); border-radius: 8px; padding: 4px 12px; font-size: .8rem; font-weight: 700; }
+  .phase-title { font-size: 1rem; font-weight: 700; }
+  .phase-body { background: #fff; border-radius: 0 0 12px 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.1); margin-bottom: 24px; }
+
+  .action-row { display: grid; grid-template-columns: auto 1fr auto auto; align-items: start; gap: 16px; padding: 16px 20px; border-bottom: 1px solid #f3f4f6; }
+  .action-row:last-child { border-bottom: none; }
+  .action-num { width: 32px; height: 32px; border-radius: 50%; background: #1a1a2e; color: #fff; display: flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .action-content h4 { font-size: .9rem; font-weight: 700; margin-bottom: 4px; color: #1a1a2e; }
+  .action-content p { font-size: .82rem; color: #6b7280; line-height: 1.6; }
+  .action-content ul { font-size: .82rem; color: #6b7280; padding-left: 16px; margin-top: 4px; line-height: 1.7; }
+  .action-impact { text-align: center; flex-shrink: 0; min-width: 60px; }
+  .action-effort { text-align: center; flex-shrink: 0; min-width: 60px; }
+  .action-impact span, .action-effort span { display: block; font-size: .65rem; font-weight: 600; text-transform: uppercase; color: #9ca3af; margin-bottom: 3px; }
+
+  /* PRIORITY TABLE */
+  .priority-wrap { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+
+  /* FOOTER */
+  .footer { background: #1a1a2e; color: rgba(255,255,255,.5); text-align: center; padding: 24px; font-size: .8rem; margin-top: 20px; border-radius: 14px; }
+  .footer strong { color: rgba(255,255,255,.8); }
+
+  /* PROGRESS BAR */
+  .progress-bar-wrap { background: #f3f4f6; border-radius: 4px; height: 6px; margin-top: 6px; }
+  .progress-bar { height: 6px; border-radius: 4px; }
+
+  /* INDEXATION BREAKDOWN */
+  .index-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media(max-width: 600px) { .index-grid { grid-template-columns: 1fr; } .action-row { grid-template-columns: auto 1fr; } .action-impact, .action-effort { display: none; } }
+  .index-card { background: #fff; border-radius: 12px; padding: 16px 20px; box-shadow: 0 1px 4px rgba(0,0,0,.07); display: flex; align-items: center; gap: 16px; }
+  .index-icon { font-size: 1.6rem; }
+  .index-label { font-size: .8rem; color: #6b7280; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; }
+  .index-value { font-size: 1.5rem; font-weight: 800; }
+  .index-value.red { color: #ef4444; }
+  .index-value.orange { color: #f97316; }
+  .index-value.yellow { color: #eab308; }
+  .index-value.green { color: #22c55e; }
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="header-inner">
+    <div class="header-badge">📊 Relatório SEO — Search Console</div>
+    <h1>Villa Veneza — Análise de Desempenho Orgânico</h1>
+    <p class="header-sub">Diagnóstico completo de oportunidades e gargalos com plano de ação priorizado</p>
+    <div class="header-meta">
+      <span>📅 Data da análise: 07 de Abril de 2026</span>
+      <span>🌐 Domínio: villaveneza.com.br</span>
+      <span>📆 Período dos dados: Últimos 3 meses</span>
+      <span>🔍 Fonte: Google Search Console</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- KPIs -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#ede9fe">📈</div>
+      Métricas de Desempenho (3 meses)
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total de Cliques</div>
+        <div class="kpi-value" style="color:#3b82f6">211</div>
+        <div class="kpi-sub">Pesquisa Web</div>
+      </div>
+      <div class="kpi-card blue">
+        <div class="kpi-label">Total de Impressões</div>
+        <div class="kpi-value" style="color:#3b82f6">12 mil</div>
+        <div class="kpi-sub">Exposições nos resultados</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">CTR Média</div>
+        <div class="kpi-value" style="color:#f97316">1,8%</div>
+        <div class="kpi-sub">Meta: &gt; 3,5%</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Posição Média</div>
+        <div class="kpi-value" style="color:#22c55e">4,4</div>
+        <div class="kpi-sub">Boa, mas CTR abaixo</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Páginas Indexadas</div>
+        <div class="kpi-value" style="color:#22c55e">253</div>
+        <div class="kpi-sub">De ~9.253 conhecidas</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">Não Indexadas</div>
+        <div class="kpi-value" style="color:#ef4444">9.000</div>
+        <div class="kpi-sub">⚠️ Problema crítico</div>
+      </div>
+      <div class="kpi-card orange">
+        <div class="kpi-label">Tráfego de Marca</div>
+        <div class="kpi-value" style="color:#f97316">85%</div>
+        <div class="kpi-sub">Meta: &lt; 60%</div>
+      </div>
+      <div class="kpi-card red">
+        <div class="kpi-label">CWV Adequados</div>
+        <div class="kpi-value" style="color:#ef4444">0</div>
+        <div class="kpi-sub">URLs válidas (mobile)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INDEXAÇÃO BREAKDOWN -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#fef2f2">🔍</div>
+      Detalhamento da Indexação
+    </div>
+    <div class="index-grid">
+      <div class="index-card">
+        <div class="index-icon">🚫</div>
+        <div>
+          <div class="index-label">Bloqueada pelo robots.txt</div>
+          <div class="index-value red">4.959</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:55%;background:#ef4444"></div></div>
+        </div>
+      </div>
+      <div class="index-card">
+        <div class="index-icon">🔄</div>
+        <div>
+          <div class="index-label">Rastreada, não indexada</div>
+          <div class="index-value orange">1.837</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:20%;background:#f97316"></div></div>
+        </div>
+      </div>
+      <div class="index-card">
+        <div class="index-icon">🔗</div>
+        <div>
+          <div class="index-label">Tag canônica alternativa</div>
+          <div class="index-value yellow">1.005</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:11%;background:#eab308"></div></div>
+        </div>
+      </div>
+      <div class="index-card">
+        <div class="index-icon">💔</div>
+        <div>
+          <div class="index-label">Não encontrado (404)</div>
+          <div class="index-value red">834</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:9%;background:#ef4444"></div></div>
+        </div>
+      </div>
+      <div class="index-card">
+        <div class="index-icon">↪️</div>
+        <div>
+          <div class="index-label">Com redirecionamento</div>
+          <div class="index-value orange">362</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:4%;background:#f97316"></div></div>
+        </div>
+      </div>
+      <div class="index-card">
+        <div class="index-icon">✅</div>
+        <div>
+          <div class="index-label">Indexadas</div>
+          <div class="index-value green">253</div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:3%;background:#22c55e"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- GARGALOS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#fef2f2">🚨</div>
+      Gargalos Identificados
+    </div>
+
+    <div class="alert-card critical">
+      <div class="alert-header">
+        <span class="alert-badge badge-critical">🔴 Crítico #1</span>
+        <span class="alert-title">4.959 Páginas Bloqueadas pelo robots.txt</span>
+      </div>
+      <div class="alert-body">
+        <p>O arquivo <code>robots.txt</code> está impedindo o Google de rastrear quase 5.000 páginas — o maior problema isolado do site. Provavelmente URLs de filtros, paginação, parâmetros de busca ou até páginas de produtos e categorias estão sendo bloqueadas erroneamente.</p>
+        <ul>
+          <li>Acesse: <strong>villaveneza.com.br/robots.txt</strong> e audite todas as diretivas <code>Disallow</code></li>
+          <li>Remova bloqueios de produtos, categorias, páginas editoriais</li>
+          <li>Mantenha bloqueios apenas para: <code>/wp-admin/</code>, <code>/checkout/</code>, <code>/carrinho/</code>, URLs com parâmetros de UTM</li>
+          <li>Após correção, envie reindexação manual no Search Console</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert-card critical">
+      <div class="alert-header">
+        <span class="alert-badge badge-critical">🔴 Crítico #2</span>
+        <span class="alert-title">Core Web Vitals: 0 URLs Adequadas (Mobile e Desktop)</span>
+      </div>
+      <div class="alert-body">
+        <p>O site inteiro reprova nos Core Web Vitals, que são fator direto de rankeamento no Google. Situação atual:</p>
+        <ul>
+          <li><strong>Celular:</strong> 149 URLs inválidas · 35 precisam de melhoria · <span style="color:#ef4444;font-weight:700">0 adequadas</span></li>
+          <li><strong>Desktop:</strong> 35 URLs inválidas · 149 precisam de melhoria · <span style="color:#ef4444;font-weight:700">0 adequadas</span></li>
+          <li>Causas mais comuns: LCP alto (imagens grandes sem lazy load), CLS (layout instável ao carregar), INP alto (JavaScript bloqueante)</li>
+          <li>Rodar PageSpeed Insights nas principais páginas para diagnóstico específico</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert-card critical">
+      <div class="alert-header">
+        <span class="alert-badge badge-critical">🔴 Crítico #3</span>
+        <span class="alert-title">834 Páginas com Erro 404</span>
+      </div>
+      <div class="alert-body">
+        <p>834 URLs que o Google conhece retornam "Não encontrado". Isso desperdiça crawl budget, gera má experiência e destrói link equity acumulado.</p>
+        <ul>
+          <li>Exporte a lista completa pelo relatório de Indexação do Search Console</li>
+          <li>Para produtos descontinuados: redirecione 301 para a categoria mais próxima</li>
+          <li>Para URLs com slug alterado: redirecione 301 para a URL nova correta</li>
+          <li>Priorize URLs que tinham tráfego histórico</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="alert-card high">
+      <div class="alert-header">
+        <span class="alert-badge badge-high">🟠 Alto #4</span>
+        <span class="alert-title">CTR de 1,8% com Posição Média 4,4 — Snippets Ineficazes</span>
+      </div>
+      <div class="alert-body">
+        <p>Com posição média 4,4 o esperado seria CTR entre 5–10%. Estar em 1,8% revela que títulos e meta descriptions não estão atraindo cliques. Destaque: o termo "conjunto de alfaiataria calça e blusa" aparece na posição 1,0 com 400 impressões e <strong>0 cliques</strong> — o snippet precisa ser reescrito urgentemente.</p>
+      </div>
+    </div>
+
+    <div class="alert-card high">
+      <div class="alert-header">
+        <span class="alert-badge badge-high">🟠 Alto #5</span>
+        <span class="alert-title">85% do Tráfego é de Marca — Alta Dependência</span>
+      </div>
+      <div class="alert-body">
+        <p>Apenas 15% dos cliques vêm de buscas sem marca. Isso significa que o site quase não aparece para quem não conhece a Villa Veneza, limitando drasticamente o potencial de aquisição de novos clientes via SEO.</p>
+      </div>
+    </div>
+
+    <div class="alert-card medium">
+      <div class="alert-header">
+        <span class="alert-badge badge-medium">🟡 Médio #6</span>
+        <span class="alert-title">Sitemap com Erro + 1.005 Páginas com Canonical Alternativa</span>
+      </div>
+      <div class="alert-body">
+        <p>O segundo sitemap (<code>villaveneza.com.br/</code> — sem www) está listado como "Desconhecido" com 1 erro e 0 páginas. Adicionalmente, 1.005 páginas possuem canonical apontando para outra URL — pode ser intencional para variações de produto, mas precisa ser auditado.</p>
+      </div>
+    </div>
+
+    <div class="alert-card medium">
+      <div class="alert-header">
+        <span class="alert-badge badge-medium">🟡 Médio #7</span>
+        <span class="alert-title">75 Vídeos Não Indexados</span>
+      </div>
+      <div class="alert-body">
+        <p>O site possui 75 páginas de vídeo e nenhuma está indexada no Google. Isso representa oportunidade perdida de aparecer em resultados de vídeo, Google Discover e Imagens.</p>
+      </div>
+    </div>
+  </div>
+  <!-- OPORTUNIDADES -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#f0fdf4">🎯</div>
+      Oportunidades de Crescimento
+    </div>
+
+    <div class="opp-grid">
+      <div class="opp-card">
+        <h4>💎 Keywords com Alto Volume e 0 Cliques</h4>
+        <p>Dezenas de termos têm boa visibilidade mas CTR zero. Com otimização de snippet e página de destino, podem começar a converter rapidamente.</p>
+      </div>
+      <div class="opp-card">
+        <h4>📸 Google Images (32 cliques)</h4>
+        <p>Otimização de alt texts e nomes de arquivo pode multiplicar o tráfego de imagens, especialmente para um e-commerce de moda.</p>
+      </div>
+      <div class="opp-card">
+        <h4>🏷️ Dados Estruturados Bem Configurados</h4>
+        <p>144 snippets de produto, 144 listagens de comerciante, 183 indicadores de localização e 67 snippets de avaliação já estão válidos. Expansão pode aumentar visibilidade.</p>
+      </div>
+      <div class="opp-card">
+        <h4>📱 Mobile-First com 78% do Tráfego</h4>
+        <p>165 dos 211 cliques vêm de celular. Corrigir os CWV mobile tem impacto direto na maioria dos usuários e no ranking do Google.</p>
+      </div>
+      <div class="opp-card">
+        <h4>📝 Conteúdo Editorial para Termos Sem Marca</h4>
+        <p>Termos como "calça jogger feminina" (1.585 impressões/0 cliques), "vestido três marias" e "conjunto alfaiataria" têm enorme potencial de tráfego orgânico novo.</p>
+      </div>
+      <div class="opp-card">
+        <h4>🎬 Indexação de 75 Vídeos</h4>
+        <p>Com schema VideoObject e sitemap de vídeo, o site pode aparecer em resultados de vídeo e Discover, diversificando as fontes de tráfego.</p>
+      </div>
+    </div>
+
+    <!-- Tabela de Keywords de oportunidade -->
+    <br>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Impressões</th>
+            <th>Cliques</th>
+            <th>Posição</th>
+            <th>CTR</th>
+            <th>Oportunidade</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>calça jogger feminina</td>
+            <td><strong>1.585</strong></td>
+            <td>0</td>
+            <td>6,6</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-red">🔴 Alta</span></td>
+          </tr>
+          <tr>
+            <td>conjunto de alfaiataria calça e blusa</td>
+            <td><strong>400</strong></td>
+            <td>0</td>
+            <td>1,0</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-red">🔴 Crítica (posição 1!)</span></td>
+          </tr>
+          <tr>
+            <td>calça de linho feminina</td>
+            <td><strong>221</strong></td>
+            <td>0</td>
+            <td>6,3</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-red">🔴 Alta</span></td>
+          </tr>
+          <tr>
+            <td>calça de linho feminina preta</td>
+            <td><strong>210</strong></td>
+            <td>0</td>
+            <td>4,3</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-red">🔴 Alta</span></td>
+          </tr>
+          <tr>
+            <td>vestido tres marias</td>
+            <td><strong>163</strong></td>
+            <td>0</td>
+            <td>1,1</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-red">🔴 Crítica (posição 1!)</span></td>
+          </tr>
+          <tr>
+            <td>calça com elastico na cintura</td>
+            <td><strong>170</strong></td>
+            <td>0</td>
+            <td>3,5</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-orange">🟠 Alta</span></td>
+          </tr>
+          <tr>
+            <td>vestido midi feminino</td>
+            <td><strong>139</strong></td>
+            <td>0</td>
+            <td>6,9</td>
+            <td><span class="pill pill-red">0%</span></td>
+            <td><span class="pill pill-orange">🟠 Alta</span></td>
+          </tr>
+          <tr>
+            <td>calca-feminina-em-linho...cru (produto)</td>
+            <td><strong>1.776</strong></td>
+            <td>8</td>
+            <td>—</td>
+            <td><span class="pill pill-red">0,45%</span></td>
+            <td><span class="pill pill-red">🔴 Urgente (pág. produto)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <!-- PLANO DE AÇÃO -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#ede9fe">🗺️</div>
+      Plano de Ação — Priorizado por Impacto
+    </div>
+
+    <!-- FASE 1 -->
+    <div class="phase-header" style="background:linear-gradient(135deg,#7f1d1d,#dc2626)">
+      <span class="phase-badge">FASE 1</span>
+      <span class="phase-title">🚨 URGENTE — Semanas 1 e 2</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="action-row">
+        <div class="action-num">1</div>
+        <div class="action-content">
+          <h4>Auditar e Corrigir o robots.txt</h4>
+          <p>Acessar <code>villaveneza.com.br/robots.txt</code> e remover bloqueios indevidos de produtos e categorias. Manter apenas: <code>/wp-admin/</code>, <code>/checkout/</code>, <code>/carrinho/</code> e parâmetros de UTM.</p>
+          <ul>
+            <li>Após correção, solicitar re-rastreamento no Search Console</li>
+            <li>Potencial: liberar ~5.000 páginas para indexação</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-red">Crítico</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-green">Baixo</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">2</div>
+        <div class="action-content">
+          <h4>Corrigir 834 Erros 404</h4>
+          <p>Exportar lista de URLs 404 e implementar redirecionamentos 301 para URLs relevantes.</p>
+          <ul>
+            <li>Produtos descontinuados → redirecionar para categoria pai</li>
+            <li>Slugs alterados → redirecionar para URL atual correta</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-red">Crítico</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">3</div>
+        <div class="action-content">
+          <h4>Corrigir Sitemap com Erro</h4>
+          <p>Remover o sitemap inválido (<code>villaveneza.com.br/</code> sem www). Manter apenas <code>www.villaveneza.com.br/sitemap.xml</code>. Verificar se o sitemap atual inclui todos os produtos e categorias importantes.</p>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-red">Alto</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-green">Baixo</span></div>
+      </div>
+
+    </div>
+
+    <!-- FASE 2 -->
+    <div class="phase-header" style="background:linear-gradient(135deg,#7c2d12,#ea580c)">
+      <span class="phase-badge">FASE 2</span>
+      <span class="phase-title">⚠️ ALTA PRIORIDADE — Semanas 2 a 4</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="action-row">
+        <div class="action-num">4</div>
+        <div class="action-content">
+          <h4>Correção de Core Web Vitals (Mobile First)</h4>
+          <p>Rodar PageSpeed Insights em modo mobile nas principais páginas e corrigir os problemas identificados.</p>
+          <ul>
+            <li><strong>LCP:</strong> Otimizar imagens principais (WebP, lazy load, dimensões fixas)</li>
+            <li><strong>CLS:</strong> Reservar espaço para imagens e elementos dinâmicos</li>
+            <li><strong>INP/FID:</strong> Reduzir JavaScript bloqueante, usar defer/async</li>
+            <li>Meta: mover páginas principais de "Inválido" → "Precisa de melhoria" em 30 dias</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-red">Crítico</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-red">Alto</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">5</div>
+        <div class="action-content">
+          <h4>Revisar 1.005 Páginas com Tag Canônica</h4>
+          <p>Verificar se as canonicals estão configuradas corretamente. São provavelmente variações de cor/tamanho de produtos. Garantir que cada canonical aponte para a versão principal correta do produto.</p>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-orange">Alto</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">6</div>
+        <div class="action-content">
+          <h4>Eliminar Cadeias de Redirecionamento (362 URLs)</h4>
+          <p>Converter redirecionamentos em cadeia (A→B→C) para diretos (A→C). Garantir que todos os redirects sejam 301 permanentes.</p>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-orange">Médio</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+    </div>
+
+    <!-- FASE 3 -->
+    <div class="phase-header" style="background:linear-gradient(135deg,#713f12,#ca8a04)">
+      <span class="phase-badge">FASE 3</span>
+      <span class="phase-title">📋 MÉDIA PRIORIDADE — Semanas 3 a 6</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="action-row">
+        <div class="action-num">7</div>
+        <div class="action-content">
+          <h4>Otimizar Títulos e Meta Descriptions (CTR)</h4>
+          <p>Reescrever snippets das páginas com alta impressão e CTR baixa. Prioridades:</p>
+          <ul>
+            <li>Produto de calça de linho: 1.776 impressões com apenas 0,45% de CTR</li>
+            <li>"Conjunto de alfaiataria" — posição 1, 400 impressões, 0 cliques</li>
+            <li>"Vestido três marias" — posição 1,1, 163 impressões, 0 cliques</li>
+            <li>Incluir gatilhos: preço, frete grátis, desconto, número de cores</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-orange">Alto</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-green">Baixo</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">8</div>
+        <div class="action-content">
+          <h4>Estratégia de Conteúdo Sem Marca (de 85% → 60%)</h4>
+          <p>Criar páginas de categoria e conteúdo editorial otimizado para termos sem marca com alto volume:</p>
+          <ul>
+            <li>Landing page: <strong>Calça Jogger Feminina</strong> (1.585 impressões)</li>
+            <li>Landing page: <strong>Vestido Três Marias</strong> (163 impressões, posição 1,1)</li>
+            <li>Blog: "O que é calça jogger?" — capturar buscas informacionais</li>
+            <li>Blog: "Como usar calça pantalona com blusa" — longtails com intenção de compra</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-orange">Alto</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-red">Alto</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">9</div>
+        <div class="action-content">
+          <h4>Trabalhar as 1.837 Páginas Rastreadas Não Indexadas</h4>
+          <p>Verificar se são páginas de filtros com conteúdo duplicado ou produtos com descrição insuficiente.</p>
+          <ul>
+            <li>Filtros/parâmetros: usar canonical ou noindex seletivo</li>
+            <li>Produtos com conteúdo fraco: enriquecer descrições (mín. 150–300 palavras únicas)</li>
+            <li>Usar Inspeção de URL para investigar casos individuais</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-yellow">Médio</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-red">Alto</span></div>
+      </div>
+
+    </div>
+
+    <!-- FASE 4 -->
+    <div class="phase-header" style="background:linear-gradient(135deg,#14532d,#16a34a)">
+      <span class="phase-badge">FASE 4</span>
+      <span class="phase-title">🌱 MELHORIAS CONTÍNUAS — Mês 2 em diante</span>
+    </div>
+    <div class="phase-body">
+
+      <div class="action-row">
+        <div class="action-num">10</div>
+        <div class="action-content">
+          <h4>Otimizar Imagens para SEO (Google Images)</h4>
+          <ul>
+            <li>Renomear arquivos com palavras-chave descritivas (ex: <code>calca-de-linho-feminina-elastico-cru.jpg</code>)</li>
+            <li>Adicionar <code>alt text</code> descritivo em todos os produtos</li>
+            <li>Adicionar structured data de imagem</li>
+            <li>Meta: dobrar os 32 cliques vindos de imagens</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-yellow">Médio</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">11</div>
+        <div class="action-content">
+          <h4>Indexar os 75 Vídeos</h4>
+          <ul>
+            <li>Adicionar schema markup <code>VideoObject</code> nas páginas com vídeo</li>
+            <li>Criar sitemap de vídeo e enviar no Search Console</li>
+            <li>Garantir que os vídeos são acessíveis ao Googlebot</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-yellow">Médio</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+      <div class="action-row">
+        <div class="action-num">12</div>
+        <div class="action-content">
+          <h4>Expandir Dados Estruturados</h4>
+          <ul>
+            <li>Schema FAQ nas páginas de categoria (ex: "O que é calça jogger?")</li>
+            <li>Schema BreadcrumbList para melhorar exibição nos resultados</li>
+            <li>Garantir que todos os produtos com avaliações têm o schema de Rating ativo</li>
+          </ul>
+        </div>
+        <div class="action-impact"><span>Impacto</span><span class="pill pill-yellow">Médio</span></div>
+        <div class="action-effort"><span>Esforço</span><span class="pill pill-yellow">Médio</span></div>
+      </div>
+
+    </div>
+  </div>
+  <!-- TABELA RESUMO EXECUTIVO -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#f0f9ff">📌</div>
+      Resumo Executivo — Todas as Ações
+    </div>
+    <div class="priority-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Ação</th>
+            <th>Fase</th>
+            <th>Impacto</th>
+            <th>Esforço</th>
+            <th>Prazo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1</strong></td>
+            <td>Corrigir robots.txt (5.000 páginas bloqueadas)</td>
+            <td><span class="pill pill-red">🚨 Urgente</span></td>
+            <td><span class="pill pill-red">Crítico</span></td>
+            <td><span class="pill pill-green">Baixo</span></td>
+            <td>Semana 1</td>
+          </tr>
+          <tr>
+            <td><strong>2</strong></td>
+            <td>Corrigir 834 erros 404 com redirects 301</td>
+            <td><span class="pill pill-red">🚨 Urgente</span></td>
+            <td><span class="pill pill-red">Crítico</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Semana 1–2</td>
+          </tr>
+          <tr>
+            <td><strong>3</strong></td>
+            <td>Corrigir sitemap com erro</td>
+            <td><span class="pill pill-red">🚨 Urgente</span></td>
+            <td><span class="pill pill-orange">Alto</span></td>
+            <td><span class="pill pill-green">Baixo</span></td>
+            <td>Semana 1</td>
+          </tr>
+          <tr>
+            <td><strong>4</strong></td>
+            <td>Core Web Vitals (Mobile First)</td>
+            <td><span class="pill pill-orange">⚠️ Alta</span></td>
+            <td><span class="pill pill-red">Crítico</span></td>
+            <td><span class="pill pill-red">Alto</span></td>
+            <td>Semana 2–4</td>
+          </tr>
+          <tr>
+            <td><strong>5</strong></td>
+            <td>Revisar 1.005 canonicals</td>
+            <td><span class="pill pill-orange">⚠️ Alta</span></td>
+            <td><span class="pill pill-orange">Alto</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Semana 2–3</td>
+          </tr>
+          <tr>
+            <td><strong>6</strong></td>
+            <td>Eliminar cadeias de redirecionamento (362)</td>
+            <td><span class="pill pill-orange">⚠️ Alta</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Semana 3</td>
+          </tr>
+          <tr>
+            <td><strong>7</strong></td>
+            <td>Otimizar snippets (CTR): títulos e meta descriptions</td>
+            <td><span class="pill pill-yellow">📋 Média</span></td>
+            <td><span class="pill pill-orange">Alto</span></td>
+            <td><span class="pill pill-green">Baixo</span></td>
+            <td>Semana 3</td>
+          </tr>
+          <tr>
+            <td><strong>8</strong></td>
+            <td>Conteúdo editorial sem marca (reduzir dependência)</td>
+            <td><span class="pill pill-yellow">📋 Média</span></td>
+            <td><span class="pill pill-orange">Alto</span></td>
+            <td><span class="pill pill-red">Alto</span></td>
+            <td>Mês 2</td>
+          </tr>
+          <tr>
+            <td><strong>9</strong></td>
+            <td>Resolver 1.837 páginas rastreadas não indexadas</td>
+            <td><span class="pill pill-yellow">📋 Média</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td><span class="pill pill-red">Alto</span></td>
+            <td>Mês 1–2</td>
+          </tr>
+          <tr>
+            <td><strong>10</strong></td>
+            <td>Otimizar imagens para Google Images</td>
+            <td><span class="pill pill-green">🌱 Contínuo</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Mês 2</td>
+          </tr>
+          <tr>
+            <td><strong>11</strong></td>
+            <td>Indexar 75 vídeos (schema + sitemap)</td>
+            <td><span class="pill pill-green">🌱 Contínuo</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Mês 2</td>
+          </tr>
+          <tr>
+            <td><strong>12</strong></td>
+            <td>Expandir dados estruturados (FAQ, Breadcrumb)</td>
+            <td><span class="pill pill-green">🌱 Contínuo</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td><span class="pill pill-yellow">Médio</span></td>
+            <td>Mês 2–3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- METAS -->
+  <div class="section">
+    <div class="section-title">
+      <div class="icon" style="background:#f0fdf4">🎯</div>
+      Metas de Resultado em 90 Dias
+    </div>
+    <div class="kpi-grid">
+      <div class="kpi-card green">
+        <div class="kpi-label">Páginas Não Indexadas</div>
+        <div class="kpi-value" style="color:#22c55e">&lt;2k</div>
+        <div class="kpi-sub">De 9.000 para menos de 2.000</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">CTR Média</div>
+        <div class="kpi-value" style="color:#22c55e">&gt;3,5%</div>
+        <div class="kpi-sub">De 1,8% para 3,5%+</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">CWV Adequados</div>
+        <div class="kpi-value" style="color:#22c55e">50%+</div>
+        <div class="kpi-sub">URLs com status "Adequado"</div>
+      </div>
+      <div class="kpi-card green">
+        <div class="kpi-label">Tráfego Sem Marca</div>
+        <div class="kpi-value" style="color:#22c55e">25%+</div>
+        <div class="kpi-sub">De 15% para 25%+</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Análise gerada em <strong>07 de Abril de 2026</strong> com base nos dados do <strong>Google Search Console — villaveneza.com.br</strong></p>
+    <p style="margin-top:8px">Relatório produzido por análise automatizada via Search Console · Período: últimos 3 meses · Fonte: Google Search Console</p>
+  </div>
+
+</div>
+
+</body></html>
